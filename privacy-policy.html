@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DropZone — Privacy Policy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0D0D0D; color: #E0E0E0;
+            line-height: 1.7; padding: 0;
+        }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+        .lang-toggle {
+            position: fixed; top: 16px; right: 16px; z-index: 100;
+            background: #1A1A2E; border: 1px solid #2A2A4A; border-radius: 8px;
+            padding: 6px 14px; color: #00F5D4; font-size: 13px; cursor: pointer;
+            font-family: inherit; transition: background 0.2s;
+        }
+        .lang-toggle:hover { background: #2A2A4A; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #00F5D4; text-decoration: none; font-size: 14px; }
+        .back-link:hover { text-decoration: underline; }
+        h1 {
+            font-size: 28px; font-weight: 700; color: #00F5D4;
+            margin-bottom: 8px;
+        }
+        .subtitle { color: #9E9E9E; font-size: 14px; margin-bottom: 40px; }
+        h2 {
+            font-size: 18px; font-weight: 600; color: #FFFFFF;
+            margin-top: 36px; margin-bottom: 12px;
+            padding-bottom: 8px; border-bottom: 1px solid #2A2A4A;
+        }
+        p, li { font-size: 15px; color: #C0C0C0; margin-bottom: 12px; }
+        ul { padding-left: 20px; margin-bottom: 16px; }
+        li { margin-bottom: 6px; }
+        .highlight {
+            background: rgba(0, 245, 212, 0.08); border: 1px solid rgba(0, 245, 212, 0.2);
+            border-radius: 10px; padding: 16px 20px; margin: 20px 0;
+        }
+        .highlight p { color: #00F5D4; margin-bottom: 0; font-size: 14px; }
+        footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #2A2A4A; text-align: center; }
+        footer p { color: #666; font-size: 13px; }
+        .he { display: none; direction: rtl; text-align: right; }
+        body.hebrew .en { display: none; }
+        body.hebrew .he { display: block; }
+    </style>
+</head>
+<body>
+    <button class="lang-toggle" onclick="toggleLang()">עברית / EN</button>
+    <div class="container">
+        <a href="index.html" class="back-link en">&larr; Back to Home</a>
+        <a href="index.html" class="back-link he">&rarr; חזרה לדף הבית</a>
+
+        <!-- ENGLISH -->
+        <div class="en">
+            <h1>Privacy Policy</h1>
+            <p class="subtitle">Last updated: March 14, 2026</p>
+
+            <h2>1. Overview</h2>
+            <p>DropZone ("the App") is a file routing utility for Android. This policy explains what data the App accesses and how it is handled.</p>
+
+            <div class="highlight">
+                <p>DropZone does not collect, upload, or share any of your personal data. Everything stays on your device.</p>
+            </div>
+
+            <h2>2. Data We Do Not Collect</h2>
+            <ul>
+                <li>We do not collect personal information</li>
+                <li>We do not collect analytics or usage data</li>
+                <li>We do not use tracking SDKs or advertising frameworks</li>
+                <li>We do not transmit any data to external servers</li>
+                <li>We do not require user accounts or registration</li>
+            </ul>
+
+            <h2>3. Data Stored Locally</h2>
+            <p>The App stores the following data locally on your device only:</p>
+            <ul>
+                <li>Routing rules (folder names, target directories, color preferences)</li>
+                <li>App preferences (language, theme, cloud backup provider)</li>
+                <li>Purchase status (Pro unlock token from Google Play)</li>
+                <li>Trial start date (for 7-day trial period)</li>
+            </ul>
+            <p>This data is stored in Android's private app storage and is not accessible to other apps. It is deleted when you uninstall the App.</p>
+
+            <h2>4. File Access</h2>
+            <ul>
+                <li>The App accesses files only when you explicitly share them via Android's Share menu</li>
+                <li>Files are routed to directories you select using Android's Storage Access Framework (SAF)</li>
+                <li>The App does not scan, index, or read file contents</li>
+                <li>The App does not access files without your explicit action</li>
+            </ul>
+
+            <h2>5. Cloud Backup (Optional)</h2>
+            <ul>
+                <li>If you enable auto-backup, the App uses Android's Share Intent to send files to your chosen cloud provider (Google Drive, OneDrive, or Dropbox)</li>
+                <li>The App does not have direct access to your cloud storage accounts</li>
+                <li>Cloud backup is entirely optional and disabled by default</li>
+            </ul>
+
+            <h2>6. In-App Purchases</h2>
+            <ul>
+                <li>The App uses Google Play Billing for the Pro upgrade</li>
+                <li>Purchase transactions are handled entirely by Google Play</li>
+                <li>We store only the purchase token locally to verify Pro status</li>
+            </ul>
+
+            <h2>7. Children's Privacy</h2>
+            <p>The App does not knowingly collect information from children under 13. The App contains no ads, no social features, and no user-generated content.</p>
+
+            <h2>8. Third-Party Services</h2>
+            <p>The only third-party service used is Google Play Billing for in-app purchases. No other third-party SDKs are included.</p>
+
+            <h2>9. Changes to This Policy</h2>
+            <p>We may update this policy from time to time. Changes will be posted within the App or on the store listing.</p>
+
+            <h2>10. Contact</h2>
+            <p>If you have questions about this privacy policy, please contact us via the Contact screen within the App.</p>
+        </div>
+
+        <!-- HEBREW -->
+        <div class="he">
+            <h1>מדיניות פרטיות</h1>
+            <p class="subtitle">עדכון אחרון: 14 במרץ 2026</p>
+
+            <h2>1. סקירה כללית</h2>
+            <p>DropZone ("האפליקציה") היא כלי ניתוב קבצים לאנדרואיד. מדיניות זו מסבירה אילו נתונים האפליקציה ניגשת אליהם וכיצד הם מטופלים.</p>
+
+            <div class="highlight">
+                <p>DropZone לא אוספת, מעלה או משתפת שום מידע אישי שלך. הכל נשאר במכשיר שלך.</p>
+            </div>
+
+            <h2>2. מידע שאיננו אוספים</h2>
+            <ul>
+                <li>איננו אוספים מידע אישי</li>
+                <li>איננו אוספים נתוני שימוש או אנליטיקס</li>
+                <li>איננו משתמשים ב-SDK למעקב או פרסום</li>
+                <li>איננו שולחים נתונים לשרתים חיצוניים</li>
+                <li>איננו דורשים חשבון משתמש או הרשמה</li>
+            </ul>
+
+            <h2>3. מידע שנשמר מקומית</h2>
+            <p>האפליקציה שומרת את המידע הבא מקומית במכשיר בלבד:</p>
+            <ul>
+                <li>כללי ניתוב (שמות תיקיות, תיקיות יעד, העדפות צבע)</li>
+                <li>העדפות אפליקציה (שפה, עיצוב, ספק גיבוי ענן)</li>
+                <li>סטטוס רכישה (טוקן שדרוג פרו מ-Google Play)</li>
+                <li>תאריך תחילת ניסיון (לתקופת ניסיון של 7 ימים)</li>
+            </ul>
+            <p>מידע זה נשמר באחסון הפרטי של האפליקציה באנדרואיד ואינו נגיש לאפליקציות אחרות. הוא נמחק כשמסירים את האפליקציה.</p>
+
+            <h2>4. גישה לקבצים</h2>
+            <ul>
+                <li>האפליקציה ניגשת לקבצים רק כשאתה משתף אותם באופן מפורש דרך תפריט השיתוף של אנדרואיד</li>
+                <li>קבצים מנותבים לתיקיות שאתה בוחר באמצעות Storage Access Framework (SAF) של אנדרואיד</li>
+                <li>האפליקציה לא סורקת, מאנדקסת או קוראת תוכן קבצים</li>
+                <li>האפליקציה לא ניגשת לקבצים ללא פעולה מפורשת שלך</li>
+            </ul>
+
+            <h2>5. גיבוי ענן (אופציונלי)</h2>
+            <ul>
+                <li>אם מפעילים גיבוי אוטומטי, האפליקציה משתמשת ב-Share Intent של אנדרואיד לשליחת קבצים לספק הענן שבחרת</li>
+                <li>לאפליקציה אין גישה ישירה לחשבונות הענן שלך</li>
+                <li>גיבוי ענן הוא לגמרי אופציונלי ומבוטל כברירת מחדל</li>
+            </ul>
+
+            <h2>6. רכישות בתוך האפליקציה</h2>
+            <ul>
+                <li>האפליקציה משתמשת ב-Google Play Billing לשדרוג פרו</li>
+                <li>עסקאות רכישה מטופלות לחלוטין על ידי Google Play</li>
+                <li>אנו שומרים רק את טוקן הרכישה מקומית לאימות סטטוס פרו</li>
+            </ul>
+
+            <h2>7. פרטיות ילדים</h2>
+            <p>האפליקציה אינה אוספת ביודעין מידע מילדים מתחת לגיל 13. האפליקציה אינה מכילה פרסומות, תכונות חברתיות או תוכן שנוצר על ידי משתמשים.</p>
+
+            <h2>8. שירותי צד שלישי</h2>
+            <p>השירות היחיד של צד שלישי בשימוש הוא Google Play Billing לרכישות בתוך האפליקציה. אין SDK נוספים של צד שלישי.</p>
+
+            <h2>9. שינויים במדיניות</h2>
+            <p>אנו עשויים לעדכן מדיניות זו מעת לעת. שינויים יפורסמו באפליקציה או ברישום החנות.</p>
+
+            <h2>10. יצירת קשר</h2>
+            <p>אם יש לך שאלות לגבי מדיניות פרטיות זו, אנא פנה אלינו דרך מסך "צור קשר" באפליקציה.</p>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 DropZone by LegalDan. All rights reserved.</p>
+        </footer>
+    </div>
+    <script>
+        function toggleLang() {
+            document.body.classList.toggle('hebrew');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DropZone — User Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0D0D0D; color: #E0E0E0;
+            line-height: 1.7; padding: 0;
+        }
+        .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+        .lang-toggle {
+            position: fixed; top: 16px; right: 16px; z-index: 100;
+            background: #1A1A2E; border: 1px solid #2A2A4A; border-radius: 8px;
+            padding: 6px 14px; color: #00F5D4; font-size: 13px; cursor: pointer;
+            font-family: inherit; transition: background 0.2s;
+        }
+        .lang-toggle:hover { background: #2A2A4A; }
+        .back-link { display: inline-block; margin-bottom: 24px; color: #00F5D4; text-decoration: none; font-size: 14px; }
+        .back-link:hover { text-decoration: underline; }
+        h1 { font-size: 28px; font-weight: 900; color: #00F5D4; margin-bottom: 8px; }
+        h1 span { color: #FFFFFF; }
+        .subtitle { color: #9E9E9E; font-size: 14px; margin-bottom: 40px; }
+        .section-header {
+            display: flex; align-items: center; gap: 10px;
+            margin-top: 40px; margin-bottom: 16px;
+            padding-bottom: 8px; border-bottom: 1px solid #2A2A4A;
+        }
+        .section-icon {
+            width: 28px; height: 28px; border-radius: 8px;
+            background: rgba(0,245,212,0.1); display: flex;
+            align-items: center; justify-content: center;
+            color: #00F5D4; font-size: 14px; flex-shrink: 0;
+        }
+        .section-header h2 { font-size: 18px; font-weight: 700; color: #00F5D4; }
+        .step {
+            display: flex; gap: 14px; margin-bottom: 16px;
+            background: #1A1A2E; border-radius: 14px; padding: 16px;
+            border: 1px solid #2A2A4A;
+        }
+        .step-num {
+            flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+            background: #00F5D4; color: #0D0D0D; font-weight: 700;
+            font-size: 13px; display: flex; align-items: center;
+            justify-content: center; margin-top: 2px;
+        }
+        .step h3 { font-size: 15px; font-weight: 600; color: #FFFFFF; margin-bottom: 4px; }
+        .step p { font-size: 14px; color: #9E9E9E; line-height: 1.6; }
+        .tip-box {
+            background: rgba(0,245,212,0.08); border: 1px solid rgba(0,245,212,0.2);
+            border-radius: 14px; padding: 16px 20px; margin: 24px 0;
+            display: flex; gap: 10px; align-items: flex-start;
+        }
+        .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+        .tip-box p { font-size: 14px; color: #C0C0C0; }
+        footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #2A2A4A; text-align: center; }
+        footer p { color: #666; font-size: 13px; }
+
+        .he { display: none; direction: rtl; text-align: right; }
+        body.hebrew .en { display: none; }
+        body.hebrew .he { display: block; }
+    </style>
+</head>
+<body>
+    <button class="lang-toggle" onclick="toggleLang()">עברית / EN</button>
+    <div class="container">
+        <a href="index.html" class="back-link en">&larr; Back to Home</a>
+        <a href="index.html" class="back-link he">&rarr; חזרה לדף הבית</a>
+
+        <!-- ═══ ENGLISH ═══ -->
+        <div class="en">
+            <h1><span>User</span> Guide</h1>
+            <p class="subtitle">Everything you need to know about DropZone</p>
+
+            <!-- Section A -->
+            <div class="section-header">
+                <div class="section-icon">&#128190;</div>
+                <h2>How to Save a File</h2>
+            </div>
+            <div class="step"><div class="step-num">1</div><div><h3>Create a Folder</h3><p>Tap + on the main screen. Name it (e.g., "Client Files", "Receipts") and choose a target directory on your device.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div><h3>Share a File</h3><p>Got a document from WhatsApp, email, or any app? Tap "Share" and choose DropZone.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div><h3>Pick a Destination</h3><p>A transparent overlay pops up with all your folders. One tap on the right one.</p></div></div>
+            <div class="step"><div class="step-num">4</div><div><h3>Done!</h3><p>The file is moved, automatically renamed by your pattern (e.g., 2025-03-10_invoice.pdf), and everything is organized.</p></div></div>
+
+            <!-- Section B -->
+            <div class="section-header">
+                <div class="section-icon">&#128269;</div>
+                <h2>Where Are My Files?</h2>
+            </div>
+            <div class="step"><div class="step-num">5</div><div><h3>Tap the Folder</h3><p>On DropZone's main screen, tap a folder name. You'll see a list of all saved files — with name, size, date, and a type icon. Tap any file to open it.</p></div></div>
+            <div class="step"><div class="step-num">6</div><div><h3>Open Externally</h3><p>At the top of the files screen there's a button to open the folder in your device's file manager. Thanks to the date prefix (yyyy-MM-dd_), files are sorted chronologically there too.</p></div></div>
+
+            <!-- Section C -->
+            <div class="section-header">
+                <div class="section-icon">&#9729;</div>
+                <h2>Cloud Backup</h2>
+            </div>
+            <div class="step"><div class="step-num">7</div><div><h3>Enable Backup</h3><p>When creating a folder, toggle on "Auto Cloud Backup". In Settings, choose your cloud provider (Google Drive, OneDrive, Dropbox). From that moment, every saved file is backed up automatically.</p></div></div>
+            <div class="step"><div class="step-num">8</div><div><h3>Where in the Cloud?</h3><p>Open Google Drive (or your chosen provider) and look for a folder called "DropZone Backup". Inside you'll find sub-folders matching your routing rule names.</p></div></div>
+
+            <!-- Section D -->
+            <div class="section-header">
+                <div class="section-icon">&#43;</div>
+                <h2>New Folder from Share</h2>
+            </div>
+            <div class="step"><div class="step-num">9</div><div><h3>Create a Folder While Sharing</h3><p>When sharing a file to DropZone, tap "+" at the bottom of the list. You can create a new folder, pick a directory and color — and the file routes there instantly, without going back to the app.</p></div></div>
+
+            <!-- Section E -->
+            <div class="section-header">
+                <div class="section-icon">&#8644;</div>
+                <h2>Move vs Copy</h2>
+            </div>
+            <div class="step"><div class="step-num">10</div><div><h3>Choose Transfer Mode</h3><p>When creating a folder, choose between "Move" (default) — which transfers the file and deletes the original, or "Copy" — which keeps the file in its original location too.</p></div></div>
+
+            <!-- Section F -->
+            <div class="section-header">
+                <div class="section-icon">&#127912;</div>
+                <h2>Themes &amp; Appearance</h2>
+            </div>
+            <div class="step"><div class="step-num">11</div><div><h3>Choose a Theme</h3><p>In Settings, switch between "Navy Clean" (light and professional) and "Neon Dark" (dark with neon accents). The theme applies to all screens including the share overlay.</p></div></div>
+
+            <!-- Section G -->
+            <div class="section-header">
+                <div class="section-icon">&#11088;</div>
+                <h2>Pro Upgrade</h2>
+            </div>
+            <div class="step"><div class="step-num">12</div><div><h3>Free vs Pro</h3><p>The free version supports up to 3 folders. Upgrading to Pro unlocks unlimited folders. A 7-day trial with full access starts automatically on install.</p></div></div>
+            <div class="step"><div class="step-num">13</div><div><h3>One-Time Purchase</h3><p>The Pro upgrade is a one-time payment via Google Play — no subscription, no recurring charges. You can restore your purchase anytime from Settings.</p></div></div>
+
+            <div class="tip-box">
+                <div class="tip-icon">&#128161;</div>
+                <p>Tip: Save your target folders under Documents or Download — that way they're easy to find from a computer via USB, and from your phone's file manager.</p>
+            </div>
+        </div>
+
+        <!-- ═══ HEBREW ═══ -->
+        <div class="he">
+            <h1><span>מדריך</span> למשתמש</h1>
+            <p class="subtitle">כל מה שצריך לדעת על DropZone</p>
+
+            <!-- Section A -->
+            <div class="section-header">
+                <div class="section-icon">&#128190;</div>
+                <h2>איך שומרים קובץ?</h2>
+            </div>
+            <div class="step"><div class="step-num">1</div><div><h3>צור תיקייה</h3><p>לחץ + במסך הראשי. תן שם (למשל: "תיק גרוסמן", "קבלות") ובחר תיקיית יעד במכשיר.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div><h3>שתף קובץ</h3><p>קיבלת מסמך בוואטסאפ, מייל, או כל אפליקציה? לחץ "שתף" ובחר DropZone.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div><h3>בחר יעד</h3><p>מסך שקוף יקפוץ עם כל התיקיות שהגדרת. קליק אחד על התיקייה הנכונה.</p></div></div>
+            <div class="step"><div class="step-num">4</div><div><h3>סודר!</h3><p>הקובץ מועבר, משנה שם אוטומטית לפי התבנית שבחרת (למשל: 2025-03-10_חשבונית.pdf), והכל מסודר.</p></div></div>
+
+            <!-- Section B -->
+            <div class="section-header">
+                <div class="section-icon">&#128269;</div>
+                <h2>איפה הקבצים שלי?</h2>
+            </div>
+            <div class="step"><div class="step-num">5</div><div><h3>לחץ על התיקייה</h3><p>במסך הראשי של DropZone, לחץ על שם התיקייה. תיפתח רשימת כל הקבצים שנשמרו שם — עם שם, גודל, תאריך ואייקון לפי סוג. לחץ על קובץ כדי לפתוח אותו.</p></div></div>
+            <div class="step"><div class="step-num">6</div><div><h3>פתיחה חיצונית</h3><p>בראש מסך הקבצים יש כפתור פתיחה במנהל הקבצים של המכשיר. בזכות תבנית השם (yyyy-MM-dd_) הקבצים מסודרים כרונולוגית גם שם.</p></div></div>
+
+            <!-- Section C -->
+            <div class="section-header">
+                <div class="section-icon">&#9729;</div>
+                <h2>גיבוי בענן</h2>
+            </div>
+            <div class="step"><div class="step-num">7</div><div><h3>הפעלת גיבוי</h3><p>בעת יצירת תיקייה, הפעל את מתג "גיבוי אוטומטי לענן". בהגדרות, בחר ספק ענן (Google Drive, OneDrive, Dropbox). מרגע זה כל קובץ שנשמר — מגובה אוטומטית.</p></div></div>
+            <div class="step"><div class="step-num">8</div><div><h3>איפה רואים בענן?</h3><p>פתח את Google Drive (או הספק שבחרת) וחפש תיקייה בשם "DropZone Backup". בתוכה תמצא תיקיות לפי שם הנתיב שהגדרת באפליקציה.</p></div></div>
+
+            <!-- Section D -->
+            <div class="section-header">
+                <div class="section-icon">&#43;</div>
+                <h2>תיקייה חדשה מתוך שיתוף</h2>
+            </div>
+            <div class="step"><div class="step-num">9</div><div><h3>צור תיקייה תוך כדי שיתוף</h3><p>כשאתה משתף קובץ ל-DropZone, לחץ על "+" בתחתית הרשימה. תוכל ליצור תיקייה חדשה, לבחור יעד וצבע — והקובץ ינותב אליה מיד, בלי לחזור לאפליקציה.</p></div></div>
+
+            <!-- Section E -->
+            <div class="section-header">
+                <div class="section-icon">&#8644;</div>
+                <h2>העברה מול העתקה</h2>
+            </div>
+            <div class="step"><div class="step-num">10</div><div><h3>בחר מצב העברה</h3><p>בעת יצירת תיקייה, בחר בין "העבר" (ברירת מחדל) — שמעביר את הקובץ ומוחק את המקור, לבין "העתק" — ששומר את הקובץ גם במקום המקורי.</p></div></div>
+
+            <!-- Section F -->
+            <div class="section-header">
+                <div class="section-icon">&#127912;</div>
+                <h2>עיצוב ומראה</h2>
+            </div>
+            <div class="step"><div class="step-num">11</div><div><h3>בחר עיצוב</h3><p>בהגדרות, בחר בין "נייבי נקי" (בהיר ומקצועי) ל-"ניאון כהה" (כהה עם צבעי ניאון). העיצוב משפיע על כל המסכים כולל מסך השיתוף.</p></div></div>
+
+            <!-- Section G -->
+            <div class="section-header">
+                <div class="section-icon">&#11088;</div>
+                <h2>גרסת פרו</h2>
+            </div>
+            <div class="step"><div class="step-num">12</div><div><h3>חינם מול פרו</h3><p>בגרסה החינמית ניתן ליצור עד 3 תיקיות. שדרוג לפרו מאפשר תיקיות ללא הגבלה. ברגע ההתקנה מתחילה תקופת ניסיון של 7 ימים עם גישה מלאה.</p></div></div>
+            <div class="step"><div class="step-num">13</div><div><h3>רכישה חד-פעמית</h3><p>השדרוג לפרו הוא תשלום חד-פעמי דרך Google Play — ללא מנוי, ללא תשלום חוזר. ניתן לשחזר רכישה בכל עת מההגדרות.</p></div></div>
+
+            <div class="tip-box">
+                <div class="tip-icon">&#128161;</div>
+                <p>טיפ: שמור את תיקיות היעד תחת Documents או Download — ככה קל למצוא אותן גם ממחשב כשמחברים כבל USB, וגם מאפליקציית הקבצים של הטלפון.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 DropZone by LegalDan. All rights reserved.</p>
+        </footer>
+    </div>
+    <script>
+        function toggleLang() {
+            document.body.classList.toggle('hebrew');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DropZone — Save & Find Files</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0D0D0D; color: #E0E0E0;
+            line-height: 1.7; padding: 0; overflow-x: hidden;
+        }
+        .lang-toggle {
+            position: fixed; top: 16px; right: 16px; z-index: 100;
+            background: #1A1A2E; border: 1px solid #2A2A4A; border-radius: 8px;
+            padding: 6px 14px; color: #00F5D4; font-size: 13px; cursor: pointer;
+            font-family: inherit; transition: background 0.2s;
+        }
+        .lang-toggle:hover { background: #2A2A4A; }
+
+        /* Hero */
+        .hero {
+            text-align: center; padding: 80px 24px 60px;
+            background: linear-gradient(180deg, #0D0D0D 0%, #1A1A2E 100%);
+        }
+        .hero-badge {
+            display: inline-block; background: rgba(0, 245, 212, 0.1);
+            border: 1px solid rgba(0, 245, 212, 0.3); border-radius: 20px;
+            padding: 6px 16px; font-size: 12px; color: #00F5D4;
+            font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 56px); font-weight: 900;
+            color: #FFFFFF; margin-bottom: 16px;
+        }
+        .hero h1 span { color: #00F5D4; }
+        .hero p {
+            font-size: 18px; color: #9E9E9E; max-width: 520px;
+            margin: 0 auto 32px;
+        }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #00F5D4; color: #0D0D0D; font-weight: 700;
+            font-size: 16px; padding: 14px 32px; border-radius: 14px;
+            text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,245,212,0.3); }
+        .hero-cta svg { width: 20px; height: 20px; }
+
+        /* Steps */
+        .steps { max-width: 800px; margin: 0 auto; padding: 60px 24px; }
+        .steps h2 {
+            text-align: center; font-size: 28px; color: #FFFFFF;
+            margin-bottom: 40px;
+        }
+        .steps h2 span { color: #00F5D4; }
+        .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .step-card {
+            background: #1A1A2E; border-radius: 16px; padding: 24px;
+            border: 1px solid #2A2A4A; transition: border-color 0.3s;
+        }
+        .step-card:hover { border-color: #00F5D4; }
+        .step-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 32px; height: 32px; border-radius: 50%;
+            background: #00F5D4; color: #0D0D0D; font-weight: 700;
+            font-size: 14px; margin-bottom: 12px;
+        }
+        .step-card h3 { font-size: 16px; color: #FFFFFF; margin-bottom: 8px; }
+        .step-card p { font-size: 14px; color: #9E9E9E; line-height: 1.6; }
+
+        /* Features */
+        .features { max-width: 800px; margin: 0 auto; padding: 40px 24px 60px; }
+        .features h2 { text-align: center; font-size: 28px; color: #FFFFFF; margin-bottom: 40px; }
+        .features h2 span { color: #00F5D4; }
+        .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .feat {
+            display: flex; align-items: flex-start; gap: 12px;
+            background: #1A1A2E; border-radius: 12px; padding: 16px;
+            border: 1px solid #2A2A4A;
+        }
+        .feat-icon {
+            flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px;
+            background: rgba(0,245,212,0.1); display: flex; align-items: center;
+            justify-content: center; color: #00F5D4; font-size: 18px;
+        }
+        .feat h4 { font-size: 14px; color: #FFFFFF; margin-bottom: 4px; }
+        .feat p { font-size: 13px; color: #9E9E9E; }
+
+        /* Pricing */
+        .pricing { text-align: center; padding: 60px 24px; background: #1A1A2E; }
+        .pricing h2 { font-size: 28px; color: #FFFFFF; margin-bottom: 32px; }
+        .pricing h2 span { color: #00F5D4; }
+        .price-cards { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .price-card {
+            background: #0D0D0D; border-radius: 16px; padding: 28px;
+            border: 1px solid #2A2A4A; width: 260px; text-align: center;
+        }
+        .price-card.pro { border-color: #00F5D4; }
+        .price-card h3 { font-size: 20px; color: #FFFFFF; margin-bottom: 8px; }
+        .price-card .price { font-size: 32px; font-weight: 900; color: #00F5D4; margin-bottom: 16px; }
+        .price-card .price small { font-size: 14px; color: #9E9E9E; font-weight: 400; }
+        .price-card ul { list-style: none; text-align: left; margin-bottom: 0; }
+        .price-card li { font-size: 14px; color: #C0C0C0; padding: 6px 0; }
+        .price-card li::before { content: "✓ "; color: #00F5D4; font-weight: 700; }
+
+        /* Links */
+        .links { max-width: 800px; margin: 0 auto; padding: 60px 24px; text-align: center; }
+        .links h2 { font-size: 22px; color: #FFFFFF; margin-bottom: 24px; }
+        .link-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .link-btn {
+            display: inline-block; padding: 12px 24px; border-radius: 12px;
+            background: #1A1A2E; border: 1px solid #2A2A4A; color: #00F5D4;
+            text-decoration: none; font-weight: 600; font-size: 14px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .link-btn:hover { border-color: #00F5D4; background: rgba(0,245,212,0.05); }
+
+        footer {
+            text-align: center; padding: 40px 24px; border-top: 1px solid #2A2A4A;
+        }
+        footer p { color: #666; font-size: 13px; }
+
+        .he { display: none; direction: rtl; text-align: right; }
+        body.hebrew .en { display: none; }
+        body.hebrew .he { display: block; }
+        body.hebrew .hero, body.hebrew .pricing { direction: rtl; }
+        body.hebrew .price-card ul { text-align: right; }
+        body.hebrew .step-grid, body.hebrew .feat-grid { direction: rtl; }
+    </style>
+</head>
+<body>
+    <button class="lang-toggle" onclick="toggleLang()">עברית / EN</button>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+        <div class="en">
+            <div class="hero-badge">Android App</div>
+            <h1>Drop<span>Zone</span></h1>
+            <p>Share any file, route it to the right folder instantly. Organize documents without effort.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.legaldan.dropzone" class="hero-cta">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+                Get it on Google Play
+            </a>
+        </div>
+        <div class="he">
+            <div class="hero-badge">אפליקציית אנדרואיד</div>
+            <h1>Drop<span>Zone</span></h1>
+            <p>שתף קובץ, נתב אותו לתיקייה הנכונה ברגע. ארגן מסמכים בלי מאמץ.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.legaldan.dropzone" class="hero-cta">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+                הורד מ-Google Play
+            </a>
+        </div>
+    </section>
+
+    <!-- ═══ HOW IT WORKS ═══ -->
+    <section class="steps">
+        <div class="en">
+            <h2>How It <span>Works</span></h2>
+            <div class="step-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h3>Create Folders</h3>
+                    <p>Name each folder (e.g., "Receipts", "Client Files"), pick a target directory, choose a color.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h3>Share a File</h3>
+                    <p>From WhatsApp, email, or any app — tap Share and choose DropZone.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h3>One Tap</h3>
+                    <p>A transparent overlay shows your folders. Tap the right one — or create a new folder on the spot.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h3>Organized</h3>
+                    <p>The file is moved and renamed with today's date (e.g., 2025-03-10_invoice.pdf). Done.</p>
+                </div>
+            </div>
+        </div>
+        <div class="he">
+            <h2>איך זה <span>עובד</span></h2>
+            <div class="step-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h3>צור תיקיות</h3>
+                    <p>תן שם לכל תיקייה (למשל: "קבלות", "תיק גרוסמן"), בחר תיקיית יעד, בחר צבע.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h3>שתף קובץ</h3>
+                    <p>מוואטסאפ, מייל, או כל אפליקציה — לחץ "שתף" ובחר DropZone.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h3>קליק אחד</h3>
+                    <p>מסך שקוף מציג את כל התיקיות. לחץ על הנכונה — או צור תיקייה חדשה ישירות.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h3>מסודר</h3>
+                    <p>הקובץ מועבר ומשנה שם עם התאריך של היום (למשל: 2025-03-10_חשבונית.pdf). זהו.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FEATURES ═══ -->
+    <section class="features">
+        <div class="en">
+            <h2>Key <span>Features</span></h2>
+            <div class="feat-grid">
+                <div class="feat">
+                    <div class="feat-icon">&#9889;</div>
+                    <div><h4>Instant Routing</h4><p>Share &rarr; Pick folder &rarr; Done. No extra steps.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#43;</div>
+                    <div><h4>Create on the Fly</h4><p>Tap "+" in the share sheet to create a new folder without leaving.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#128197;</div>
+                    <div><h4>Auto Date Prefix</h4><p>Files renamed with yyyy-MM-dd_ for chronological sorting.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#8644;</div>
+                    <div><h4>Move or Copy</h4><p>Choose per folder: move (delete original) or copy (keep both).</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#9729;</div>
+                    <div><h4>Cloud Backup</h4><p>Auto-backup to Google Drive, OneDrive, or Dropbox.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#127912;</div>
+                    <div><h4>Two Themes</h4><p>Navy Clean (light) or Neon Dark with neon accents.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#127468;&#127463;</div>
+                    <div><h4>Bilingual</h4><p>Full English and Hebrew support with RTL layout.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#128274;</div>
+                    <div><h4>Private & Offline</h4><p>No data collection, no tracking. Everything stays on your device.</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="he">
+            <h2>תכונות <span>עיקריות</span></h2>
+            <div class="feat-grid">
+                <div class="feat">
+                    <div class="feat-icon">&#9889;</div>
+                    <div><h4>ניתוב מיידי</h4><p>שתף &larr; בחר תיקייה &larr; סיימת. ללא שלבים מיותרים.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#43;</div>
+                    <div><h4>צור תוך כדי</h4><p>לחץ "+" במסך השיתוף ליצירת תיקייה חדשה בלי לחזור.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#128197;</div>
+                    <div><h4>תאריך אוטומטי</h4><p>קבצים משנים שם עם yyyy-MM-dd_ לסידור כרונולוגי.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#8644;</div>
+                    <div><h4>העבר או העתק</h4><p>בחר לכל תיקייה: העבר (מוחק מקור) או העתק (שומר שניהם).</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#9729;</div>
+                    <div><h4>גיבוי ענן</h4><p>גיבוי אוטומטי ל-Google Drive, OneDrive או Dropbox.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#127912;</div>
+                    <div><h4>שני עיצובים</h4><p>נייבי נקי (בהיר) או ניאון כהה עם צבעי ניאון.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#127468;&#127463;</div>
+                    <div><h4>דו-לשוני</h4><p>תמיכה מלאה בעברית ואנגלית עם RTL.</p></div>
+                </div>
+                <div class="feat">
+                    <div class="feat-icon">&#128274;</div>
+                    <div><h4>פרטי ואופליין</h4><p>ללא איסוף מידע, ללא מעקב. הכל נשאר במכשיר.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PRICING ═══ -->
+    <section class="pricing">
+        <div class="en">
+            <h2>Simple <span>Pricing</span></h2>
+            <div class="price-cards">
+                <div class="price-card">
+                    <h3>Free</h3>
+                    <div class="price">$0<small> forever</small></div>
+                    <ul>
+                        <li>Up to 3 folders</li>
+                        <li>All features included</li>
+                        <li>7-day Pro trial on install</li>
+                        <li>No ads, no tracking</li>
+                    </ul>
+                </div>
+                <div class="price-card pro">
+                    <h3>Pro</h3>
+                    <div class="price">One-time<small> purchase</small></div>
+                    <ul>
+                        <li>Unlimited folders</li>
+                        <li>All features included</li>
+                        <li>No subscription</li>
+                        <li>Lifetime access</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="he">
+            <h2>תמחור <span>פשוט</span></h2>
+            <div class="price-cards">
+                <div class="price-card">
+                    <h3>חינם</h3>
+                    <div class="price">$0<small> לתמיד</small></div>
+                    <ul>
+                        <li>עד 3 תיקיות</li>
+                        <li>כל התכונות כלולות</li>
+                        <li>7 ימי ניסיון פרו בהתקנה</li>
+                        <li>ללא פרסומות, ללא מעקב</li>
+                    </ul>
+                </div>
+                <div class="price-card pro">
+                    <h3>פרו</h3>
+                    <div class="price">חד-פעמי<small> תשלום</small></div>
+                    <ul>
+                        <li>תיקיות ללא הגבלה</li>
+                        <li>כל התכונות כלולות</li>
+                        <li>ללא מנוי</li>
+                        <li>גישה לכל החיים</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ LINKS ═══ -->
+    <section class="links">
+        <div class="en">
+            <h2>More Info</h2>
+            <div class="link-row">
+                <a href="privacy-policy.html" class="link-btn">Privacy Policy</a>
+                <a href="user-guide.html" class="link-btn">User Guide</a>
+            </div>
+        </div>
+        <div class="he">
+            <h2>מידע נוסף</h2>
+            <div class="link-row">
+                <a href="privacy-policy.html" class="link-btn">מדיניות פרטיות</a>
+                <a href="user-guide.html" class="link-btn">מדריך למשתמש</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 DropZone by LegalDan. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleLang() {
+            document.body.classList.toggle('hebrew');
+        }
+    </script>
+</body>
+</html>
